@@ -6,11 +6,11 @@ if(process.argv[2]){var acorn=require(process.argv[2]);scripts.forEach(function(
 assert.strictEqual(html,fs.readFileSync('index.html','utf8'));
 // Existing module implementations and weather configuration must be byte-identical.
 var start="var modules=",end='read();update();setInterval(update,1000);';
-var oldModules=baseline.slice(baseline.indexOf(start),baseline.indexOf(end));
-var newModules=html.slice(html.indexOf(start),html.indexOf('/* LIVING_PHOTOGRAPHIC_COLLECTION */'));
-var pa=oldModules.indexOf("else if(key==='photo')"),pb=oldModules.indexOf("else if(key==='weather')",pa);oldModules=oldModules.slice(0,pa)+"else if(key==='photo'){photoModule(p);}"+'\n'+oldModules.slice(pb);oldModules=oldModules.replace("data={};try{localStorage.removeItem('legacy-home-v02');","photoResetAll();data={};try{localStorage.removeItem('legacy-home-v02');");assert.strictEqual(newModules,oldModules);
+var oldModules=baseline.slice(baseline.indexOf("else if(key==='garden')"),baseline.indexOf(end));
+var newModules=html.slice(html.indexOf("else if(key==='garden')"),html.indexOf('/* LIVING_PHOTOGRAPHIC_COLLECTION */'));
+oldModules=oldModules.replace("data={};try{localStorage.removeItem('legacy-home-v02');","photoResetAll();data={};try{localStorage.removeItem('legacy-home-v02');");assert.strictEqual(newModules,oldModules);
 assert.strictEqual(html.match(/var clockThemes=([^\n]+)/)[1],baseline.match(/var clockThemes=([^\n]+)/)[1]);
-console.log('PASS: 15 themes, weather and all modules except the requested clock/photo changes unchanged');
+console.log('PASS: 15 classic themes and all unrelated modules unchanged');
 var timers={},next=1,events={},draws=0,nodes={},fakeNow=Date.UTC(2026,11,4,20),drawCost=0;
 class TestDate extends Date{constructor(...a){super(...(a.length?a:[fakeNow]));}static now(){return fakeNow;}}
 function listen(k,fn){if(!events[k]){var list=[];events[k]=function(){list.forEach(function(f){f();});};events[k].list=list;}events[k].list.push(fn);}

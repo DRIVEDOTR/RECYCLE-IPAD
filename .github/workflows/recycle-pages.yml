@@ -31,7 +31,7 @@ jobs:
               ('weather-copenhagen.json', 55.68, 12.57, 'Europe/Copenhagen'),
           ]
           for filename, lat, lon, tz in cities:
-              params = dict(latitude=lat, longitude=lon, current='temperature_2m,weather_code', daily='temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code', timezone=tz, forecast_days=7)
+              params = dict(latitude=lat, longitude=lon, current='temperature_2m,weather_code', daily='temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code,sunrise,sunset', timezone=tz, forecast_days=7)
               try:
                   with urllib.request.urlopen('https://api.open-meteo.com/v1/forecast?' + urllib.parse.urlencode(params), timeout=25) as response:
                       data = json.load(response)
