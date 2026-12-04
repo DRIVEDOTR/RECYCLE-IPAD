@@ -1,0 +1,18 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "cozy-ember": {
+    "intent": "edit",
+    "reference": "assets/wallpapers/cozy-v081.jpg",
+    "prompt": "Edit the approved photographic chalet wallpaper. Change ONLY the fire inside the fireplace: remove the bright tall flames, keep the same logs, grate, glowing orange-red embers and dark soot interior. Keep a warm subdued ember glow and the same ambient illumination of the whole room. The fireplace receives a separate animated transparent flame overlay in software. Preserve every other detail and object: identical camera framing, 4:3 aspect ratio, tree and lights, ornaments, presents, window, stonework, mantel, furniture, table, colors, exposure and texture. No text."
+  },
+  "fire-atlas": {
+    "intent": "generate",
+    "transparent_background": true,
+    "prompt": "Production animation sprite sheet: 4 columns by 4 rows, sixteen sequential frames of the same photorealistic natural wood fireplace flame cluster over time. Equal cells, no gutters, text, labels or grid lines. Natural amber, golden yellow and almost white wood flames with finely detailed wispy translucent edges; no logs, grate, smoke or solid background. Same baseline and size in every cell, comfortable transparent padding. Sequential physical changes left to right then top to bottom: flames curl, separate and merge, slight upward draft. Real fire photographed at high shutter speed, not drawn, no vector curves, neon or icon style. Natural asymmetry and organic layered flame tongues. Material atlas for a photographic fireplace animation."
+  },
+  "christmas-atlas": {
+    "intent": "generate",
+    "transparent_background": true,
+    "prompt": "High-quality Christmas animation sprite sheet, 4 columns by 3 rows, landscape 4:3, equal square cells, no labels, borders or grid. Full objects centered with transparent padding. Extremely detailed photographed collectible Christmas miniatures with realistic three-dimensional volume, warm studio lighting and actual velvet, biscuit crumbs, icing, glass reflections, pine needles and snow texture. Row 1: burgundy velvet Father Christmas with white beard and brass spectacles waving; same Santa with arm slightly lowered; gingerbread man with royal icing standing on one leg; same gingerbread opposite step. Row 2: realistic friendly handcrafted snowman with red wool scarf, black top hat and twig arms; same snowman leaning with arm raised; antique gold glass bauble with brass cap and loop; burgundy bauble with fine gold details. Row 3: realistic small evergreen Christmas fir with warm white lights and gold ornaments; same fir with different sparkling lights; detailed red and gold sleigh with Santa and two reindeer in side view facing right; same sleigh and reindeer with different gallop leg position. Cohesive photographic foreground decoration, not flat cartoons, emojis or simplistic icons."
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "assets/wallpapers/cozy-v09.jpg",
+    "bytes": 456483,
+    "git_blob_sha": "4f59494249ff952eadcaf7e49ef76b0c180568b2"
+  },
+  {
+    "file": "assets/wallpapers/cozy-thumb-v09.jpg",
+    "bytes": 21423,
+    "git_blob_sha": "cc69c4d6adf45cbe88e3b85c78f05c976a548c0b"
+  },
+  {
+    "file": "assets/animation/fire-v09.png",
+    "bytes": 360000,
+    "git_blob_sha": "5f7f42b514ecbc1ef30ceacc9a28483beff3952f"
+  },
+  {
+    "file": "assets/animation/christmas-v09.png",
+    "bytes": 332172,
+    "git_blob_sha": "e2df1de9cac005a13ec4109ab83c1ab6da8fbd0d"
+  }
+]
