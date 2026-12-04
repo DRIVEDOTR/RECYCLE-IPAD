@@ -1,0 +1,52 @@
+name: RECYCLE IPAD - Publication et météo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */2 * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Préparer le site et actualiser la météo
+        run: |
+          mkdir -p _site
+          cp index.html ipad.html icon.png legacy.appcache _site/
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.parse
+          params = dict(latitude=45.83, longitude=6.17, current='temperature_2m,weather_code', daily='temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code', timezone='Europe/Paris', forecast_days=7)
+          try:
+              with urllib.request.urlopen('https://api.open-meteo.com/v1/forecast?' + urllib.parse.urlencode(params), timeout=25) as response:
+                  data = json.load(response)
+              assert len(data['daily']['time']) == 7
+              assert data['current']['temperature_2m'] is not None
+              data['saved'] = int(time.time() * 1000)
+          except Exception as exc:
+              print('Météo temporairement indisponible:', exc)
+              data = {'unavailable': True}
+          with open('_site/weather.json', 'w', encoding='utf-8') as f:
+              json.dump(data, f)
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publication
+        id: deployment
+        uses: actions/deploy-pages@v4
