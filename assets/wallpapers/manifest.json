@@ -1,0 +1,86 @@
+[
+  {
+    "file": "assets/wallpapers/aurora-thumb-v081.jpg",
+    "bytes": 11397,
+    "git_blob_sha": "7d6f45d1c227b5e5771a74f2d1682ad2cffd1616",
+    "sha256": "a308bbe2dd7f9dc0a2648e9e0ebd7a5c3c2198bf1a1381bc7c05bca88c6c5e94"
+  },
+  {
+    "file": "assets/wallpapers/aurora-v081.jpg",
+    "bytes": 275555,
+    "git_blob_sha": "1ab90a9a0625b8f53e79e9bda632124fe580d3cc",
+    "sha256": "ec87aec91a51c4aa8a22b60b74df05bd50e4089b5d32f29fb10c1a94aff6e490"
+  },
+  {
+    "file": "assets/wallpapers/cozy-thumb-v081.jpg",
+    "bytes": 20628,
+    "git_blob_sha": "29da53c0031bd2f1157d78da5ec6e222cc02967c",
+    "sha256": "59c64fe5954c9d981d3c6f7d067c23191dfbaacb887d37a89585a23e3edd5ba5"
+  },
+  {
+    "file": "assets/wallpapers/cozy-v081.jpg",
+    "bytes": 480581,
+    "git_blob_sha": "5b490744b5d8348b86f7afb126917c89ff618863",
+    "sha256": "bdf0080433faa6f179c7ed569a8237fdff93d0d9847059450babd39bc9a86795"
+  },
+  {
+    "file": "assets/wallpapers/elegant-thumb-v081.jpg",
+    "bytes": 17425,
+    "git_blob_sha": "e841feadb161e88626a623fedf0ab5aa838245ba",
+    "sha256": "e3f2f7ea5987925ff1a6f823eebfd44b128db7495ec78d248dbce4ead168f744"
+  },
+  {
+    "file": "assets/wallpapers/elegant-v081.jpg",
+    "bytes": 361932,
+    "git_blob_sha": "2d1189610ef8abc400fcd3f051359facfec256e5",
+    "sha256": "193fdafbe8b350311b3cfbcf0e5b1e3392fa17c648fd9dce843301ae56f74e18"
+  },
+  {
+    "file": "assets/wallpapers/fairy-thumb-v081.jpg",
+    "bytes": 18680,
+    "git_blob_sha": "be73b9e9bc29440df3e5f9664c9133a2a5229988",
+    "sha256": "1b683236a2020de995f81c134ddaddb1f3009e33ff518d7b081c5d973c8a6407"
+  },
+  {
+    "file": "assets/wallpapers/fairy-v081.jpg",
+    "bytes": 450333,
+    "git_blob_sha": "553c583b10e8835785ee06a49945d4fea8599172",
+    "sha256": "4e3aba765447aa0f5a88946b53b172a5c7eaf9dda1a029448be36bcded57d2a1"
+  },
+  {
+    "file": "assets/wallpapers/newyear-thumb-v081.jpg",
+    "bytes": 19971,
+    "git_blob_sha": "07a193786f961332f5b77b0708a6c068b67c1f31",
+    "sha256": "d9ba8dbc15a186484392955d8dc3addfb4aea6d958c845b5b0eacd8eb9f2255b"
+  },
+  {
+    "file": "assets/wallpapers/newyear-v081.jpg",
+    "bytes": 516805,
+    "git_blob_sha": "279e0a8a81dd661a7090f27055210fef7f254b7c",
+    "sha256": "57c974c481da28d7f0871f07b1b4d39377bdcc515bdf99af0e418429857e2743"
+  },
+  {
+    "file": "assets/wallpapers/village-thumb-v081.jpg",
+    "bytes": 20881,
+    "git_blob_sha": "3dec18a23722f7c3c16d774e1527fdbb1ab9816b",
+    "sha256": "e780709cfb2fe3634f4dfbe28f900a8017d3e0e4982ca767a00a19d8785d3031"
+  },
+  {
+    "file": "assets/wallpapers/village-v081.jpg",
+    "bytes": 479167,
+    "git_blob_sha": "77460fd2add320951fb7ff9c1ebe45928e9ed254",
+    "sha256": "5571ba5d1cd3b76c8fac10adfd3b743ef01a0b3f9179d516d038a2b404b607a9"
+  },
+  {
+    "file": "assets/wallpapers/waves-thumb-v081.jpg",
+    "bytes": 12496,
+    "git_blob_sha": "8ae655e53209ca07663ee19192e3d7ba418d212f",
+    "sha256": "7e79fa26dea9c65017123b9f8ff41eaf555906341ef5ec46dd3daf313713cca3"
+  },
+  {
+    "file": "assets/wallpapers/waves-v081.jpg",
+    "bytes": 217619,
+    "git_blob_sha": "83de3098e40c2d2268a47e433f0292f4ed10a6d1",
+    "sha256": "3cbed08fcd851e39f2af309c025d6f42a323ba91a07779e390e74b9e022712a6"
+  }
+]
