@@ -1,0 +1,22 @@
+/* Run with the path to the fake-indexeddb package: tests only, never shipped to iPad. */
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const fdb=require(process.argv[2]||'/tmp/recycle-fake-idb/package');
+const legacy='data:image/jpeg;base64,'+Buffer.from([255,216,255,217]).toString('base64');
+const config={photos:[legacy,legacy,legacy],notes:'keep',musicFavorites:[{name:'keep'}]};
+const ctx={console,Image:function(){},FileReader:function(){},Uint8Array,DataView,ArrayBuffer,Blob,atob,btoa,Date,Math,setTimeout,clearTimeout,document:{},D:{addEventListener(){}},window:{indexedDB:fdb.indexedDB,addEventListener(){}},data:config,val:(k,v)=>config[k]===undefined?v:config[k],pad:n=>n<10?'0'+n:String(n),save:()=>true};
+const source=fs.readFileSync('scripts/photos.js','utf8');vm.createContext(ctx);vm.runInContext(source+"\nthis.api={compress:photoCompress,message:photoMessage,ready:photoReady,write:photoWrite,rows:function(){return photoRows;},read:photoReadRows,get:photoGet,remove:photoRemove,db:function(){return photoDB;},close:function(){photoDB.close();photoDB=null;photoStatus='new';photoRows=[];photoMigrationDone=false;}}",ctx);
+const api=ctx.api,ready=()=>new Promise(resolve=>api.ready(resolve)),read=()=>new Promise(resolve=>api.read(resolve)),write=r=>new Promise(resolve=>api.write(r,(e,row)=>resolve({e,row}))),remove=r=>new Promise(resolve=>api.remove(r,resolve));
+(async()=>{assert(await ready());assert.equal(api.rows().length,3);assert.equal(config.photos.length,3);assert.equal(config.notes,'keep');console.log('PASS: existing photos copied transactionally; originals and other data preserved');
+ctx.FileReader=function(){this.readAsArrayBuffer=function(){this.result=new ArrayBuffer(8);this.onload();};};
+ctx.Image=function(){this.naturalWidth=1024;this.naturalHeight=768;Object.defineProperty(this,'src',{set:function(){this.onload();}});};
+ctx.window.URL={createObjectURL:()=> 'blob:decode-test',revokeObjectURL:()=>{}};
+ctx.D.createElement=()=>({getContext:()=>{throw new Error('Canvas allocation failed');}});
+let decodeCalls=0;const decodeError=await new Promise(resolve=>api.compress({name:'large.jpg',size:4,type:'image/jpeg',slice(){}},e=>{decodeCalls++;resolve(e);}));
+assert.equal(decodeError.message,'Canvas allocation failed');assert.equal(decodeCalls,1);
+assert(api.message(new DOMException('Storage full','QuotaExceededError')).includes('saturé'));
+console.log('PASS: failed canvas allocation reports once instead of leaving import busy; quota message is specific');
+
+for(let i=3;i<1000;i++){const r=await write({id:'test-'+String(i).padStart(4,'0'),name:'Photo '+i,width:1024,height:768,bytes:1024,buffer:new Uint8Array(1024).buffer,created:i});assert(!r.e);}await read();assert.equal(api.rows().length,1000);let r=await write({id:'overflow',bytes:4,buffer:new ArrayBuffer(4)});assert.equal(r.e.code,'AlbumFull');await read();assert.equal(api.rows().length,1000);console.log('PASS: 1 000 photos committed; photo 1 001 is rejected without changing the album');
+const record=await new Promise((resolve,reject)=>api.get(api.rows()[999],(e,r)=>e?reject(e):resolve(r)));assert.equal(record.buffer.byteLength,1024);assert(!('buffer' in api.rows()[999]));console.log('PASS: startup metadata excludes full pictures; individual binary picture retrieval works');
+const legacyRow=api.rows()[0];assert(!await remove(legacyRow));await read();assert.equal(api.rows().length,999);api.close();assert(await ready());assert.equal(api.rows().length,999);assert(!api.rows().some(r=>r.id===legacyRow.id));console.log('PASS: deletion survives reopening; old backup copies do not reappear');
+const put=fdb.IDBObjectStore.prototype.put;fdb.IDBObjectStore.prototype.put=function(v){if(v.id==='quota')throw new DOMException('Simulated quota','QuotaExceededError');return put.apply(this,arguments);};r=await write({id:'quota',bytes:4,buffer:new ArrayBuffer(4)});fdb.IDBObjectStore.prototype.put=put;assert.equal(r.e.name,'QuotaExceededError');await read();assert.equal(api.rows().length,999);const tx=api.db().transaction(['photos'],'readonly'),req=tx.objectStore('photos').get('quota');await new Promise((resolve,reject)=>{req.onsuccess=()=>{assert.equal(req.result,undefined);resolve();};req.onerror=reject;});console.log('PASS: simulated quota failure rolls back picture and metadata atomically');api.close();console.log('Photo storage checks passed; this does not measure the quota of a physical iPad.');})().catch(e=>{console.error(e);process.exitCode=1;});

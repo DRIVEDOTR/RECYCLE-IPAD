@@ -4,3 +4,9 @@
 @media(orientation:portrait){.standby.living .standtime,.standby.living.lc-cozy .standtime,.standby.living.lc-fairy .standtime,.standby.living.lc-elegant .standtime,.standby.living.lc-newyear .standtime,.standby.living.lc-parade .standtime{left:10%;right:10%;top:21%;font-size:14vw}.standby.living.analog .standtime,.standby.living.lc-cozy.analog .standtime,.standby.living.lc-fairy.analog .standtime,.standby.living.lc-elegant.analog .standtime,.standby.living.lc-newyear.analog .standtime,.standby.living.lc-parade.analog .standtime{top:15%;font-size:80px}.standby.living .dialfull{width:33vh;height:33vh;max-width:65vw;max-height:65vw}.standby.living .standdate{font-size:19px}.livingSwatch{height:125px}}
 @media(max-width:700px){.livingCard{width:calc(50% - 12px)}.livingCard>strong{font-size:17px}.livingCard>small{font-size:11px;min-height:43px}.livingCaption{left:18px;bottom:40px;font-size:10px;letter-spacing:1.5px}.standby.living .hint{left:18px;font-size:10px}.standby.living .standdate{font-size:16px}.standby.living .standweather{font-size:13px}}
 .standby.living.analog .clockdigits{display:none}
+
+/* V0.9.1 composition adjustments, both clock formats. */
+.standby.living.lc-cozy .standtime{left:31%;right:16%}
+.standby.living.lc-village .standtime,.standby.living.lc-parade .standtime{top:12%}
+.standby.living.lc-village.analog .standtime,.standby.living.lc-parade.analog .standtime{top:6%}
+@media(orientation:portrait){.standby.living.lc-cozy .standtime{left:5%;right:15%}.standby.living.lc-village .standtime,.standby.living.lc-parade .standtime{top:15%}.standby.living.lc-village.analog .standtime,.standby.living.lc-parade.analog .standtime{top:8%}}

@@ -1,0 +1,3 @@
+/* Two composited layers only; original pictures remain untouched. */
+.standby .photoLayer{background-color:#07101d;z-index:0;background-position:center;background-repeat:no-repeat;background-size:contain;opacity:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.standby.withphoto .standtime,.standby.withphoto .hint{z-index:2;pointer-events:none}.standby.withphoto #exitStand{z-index:3}.standby.withphoto .livingPhoto,.standby.withphoto #livingCanvas,.standby.withphoto .livingShade,.standby.withphoto .livingCaption{display:none!important}.standby.withphoto .standdate{color:#fff}.photo{object-fit:contain;max-height:55vh}

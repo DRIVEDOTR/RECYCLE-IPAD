@@ -8,11 +8,12 @@ assert.strictEqual(html,fs.readFileSync('index.html','utf8'));
 var start="var modules=",end='read();update();setInterval(update,1000);';
 var oldModules=baseline.slice(baseline.indexOf(start),baseline.indexOf(end));
 var newModules=html.slice(html.indexOf(start),html.indexOf('/* LIVING_PHOTOGRAPHIC_COLLECTION */'));
-assert.strictEqual(newModules,oldModules);
+var pa=oldModules.indexOf("else if(key==='photo')"),pb=oldModules.indexOf("else if(key==='weather')",pa);oldModules=oldModules.slice(0,pa)+"else if(key==='photo'){photoModule(p);}"+'\n'+oldModules.slice(pb);oldModules=oldModules.replace("data={};try{localStorage.removeItem('legacy-home-v02');","photoResetAll();data={};try{localStorage.removeItem('legacy-home-v02');");assert.strictEqual(newModules,oldModules);
 assert.strictEqual(html.match(/var clockThemes=([^\n]+)/)[1],baseline.match(/var clockThemes=([^\n]+)/)[1]);
-console.log('PASS: 15 themes, weather and all non-clock modules unchanged');
+console.log('PASS: 15 themes, weather and all modules except the requested clock/photo changes unchanged');
 var timers={},next=1,events={},draws=0,nodes={},fakeNow=Date.UTC(2026,11,4,20),drawCost=0;
 class TestDate extends Date{constructor(...a){super(...(a.length?a:[fakeNow]));}static now(){return fakeNow;}}
+function listen(k,fn){if(!events[k]){var list=[];events[k]=function(){list.forEach(function(f){f();});};events[k].list=list;}events[k].list.push(fn);}
 var context2d={createLinearGradient:function(){return{addColorStop:function(){}};},createRadialGradient:function(){return{addColorStop:function(){}};}};
 ['drawImage','setTransform','fillRect','clearRect','beginPath','arc','fill','moveTo','lineTo','closePath','quadraticCurveTo','stroke','strokeRect','save','restore','translate','scale','rotate','fillText','rect','clip'].forEach(function(k){context2d[k]=function(){draws++;if(k==='drawImage')fakeNow+=drawCost;};});
 function Node(){this.style={setProperty:function(k,v){this[k]=v;}};this.children=[];this.className='';this.attrs={};this.textContent='';}
@@ -20,11 +21,11 @@ Object.defineProperty(Node.prototype,'id',{set:function(v){this.nodeId=v;nodes[v
 Node.prototype.appendChild=function(n){this.children.push(n);return n;};Node.prototype.insertBefore=Node.prototype.appendChild;
 Node.prototype.setAttribute=function(k,v){this.attrs[k]=v;};Node.prototype.querySelector=function(s){return this.parts&&this.parts[s]||null;};Node.prototype.querySelectorAll=function(){return [];};Node.prototype.getContext=function(){return context2d;};
 Object.defineProperty(Node.prototype,'innerHTML',{set:function(s){this.markup=s;this.parts={};if(s.indexOf('livingTree')>=0){this.parts['.livingTree']=new Node();this.parts['.livingSleigh']=new Node();}if(s.indexOf('secondhand')>=0){this.parts['.secondhand']=new Node();this.parts['.minutehand']=new Node();this.parts['.hourhand']=new Node();}},get:function(){return this.markup||'';}});
-var doc={body:new Node(),hidden:false,getElementById:function(id){return nodes[id]||(nodes[id]=new Node());},createElement:function(){return new Node();},addEventListener:function(k,fn){events[k]=fn;}};
+var doc={body:new Node(),hidden:false,getElementById:function(id){return nodes[id]||(nodes[id]=new Node());},createElement:function(){return new Node();},addEventListener:listen};
 var seeded={photos:['local-photo'],agenda:[{title:'Local note'}],musicFavorites:[{name:'Music',url:'https://music.apple.com/fr/album/example/123'}],garden:[{title:'Plant'}],clockTheme:'neon',weather:{saved:1},f1url:'https://example.com',unknownFutureKey:'keep'};
 var images=[],autoLoad=true,reduce={matches:false};function TestImage(){this.width=1280;this.height=960;images.push(this);}Object.defineProperty(TestImage.prototype,'src',{set:function(v){this.url=v;this.width=1280;this.height=960;if(v.indexOf('animation/fire')>=0){this.width=this.height=1024;}if(v.indexOf('animation/christmas')>=0){this.width=1024;this.height=768;}if(autoLoad&&this.onload)this.onload();}});
 var stored=JSON.stringify(seeded),ctx={Image:TestImage,document:doc,console:console,screen:{},navigator:{},location:{},setTimeout:function(fn){var id=next++;timers[id]=fn;return id;},clearTimeout:function(id){delete timers[id];},localStorage:{getItem:function(){return stored;},setItem:function(k,v){stored=v;}},Date:TestDate,Math:Math};
-ctx.window={addEventListener:function(k,fn){events[k]=fn;},matchMedia:function(){return reduce;}};
+ctx.window={addEventListener:listen,matchMedia:function(){return reduce;}};
 var app=scripts[1];app=app.slice(0,app.indexOf(end))+"read();window.api={start:startStand,exit:exitStand,apply:livingApply,draw:livingDraw,settings:livingSettings,save:save,data:data,scenes:livingScenes,quality:function(){return livingPerfTier;},timer:function(){return livingTimer;},time:function(){return livingTime;}};})();";
 vm.createContext(ctx);vm.runInContext(app,ctx);var api=ctx.window.api;
 api.data.livingScene='aurora';api.save();Object.keys(seeded).forEach(function(k){assert.deepStrictEqual(JSON.parse(stored)[k],seeded[k]);});console.log('PASS: saving preferences preserves existing and unknown local data');
