@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.recycleipad.lecteur</string>
+<key>CFBundleExecutable</key><string>Lecteur</string>
+<key>CFBundleName</key><string>RECYCLE IPAD Maison</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>NSCalendarsFullAccessUsageDescription</key><string>Copier les rendez-vous du calendrier choisi sur votre cadre iPad.</string>
+<key>NSPhotoLibraryUsageDescription</key><string>Préparer les photos de votre album choisi pour le cadre iPad.</string>
+</dict></plist>
